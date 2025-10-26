@@ -5,6 +5,7 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
 import static io.restassured.RestAssured.given;
+import static utilities.ObjectMapperUtils.getJsonNode;
 
 public class CLBaseUrl {
 
@@ -19,14 +20,10 @@ public class CLBaseUrl {
                 .build();
     }
 
-    private static String getToken() {
-        String cre = """
-                {
-                    "email": "claruswaysda@gmail.com",
-                    "password": "Sda.123"
-                }""";
+    public static String getToken() {
+
         return given()
-                .body(cre)
+                .body(getJsonNode("credentials"))
                 .contentType(ContentType.JSON)
                 .post(baseUrl + "/users/login")
                 .jsonPath()
